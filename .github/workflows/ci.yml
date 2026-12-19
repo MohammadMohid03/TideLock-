@@ -44,6 +44,10 @@ jobs:
         run: scripts/build-programs.sh
       - name: Tests
         run: cargo test --workspace
+      - name: Invariant fuzzing (bounded, 300 cases)
+        run: cargo test -p tidelock-tests --test fuzz_invariants -- --nocapture
+        env:
+          TIDELOCK_FUZZ_CASES: "300"
       - uses: actions/upload-artifact@v4
         with:
           name: programs
