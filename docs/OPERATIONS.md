@@ -25,6 +25,8 @@ npm run app:build                  # dashboard production build
 ```sh
 scripts/localnet.sh                # validator with the 3 programs at their real ids
 TIDELOCK_E2E_RPC=http://127.0.0.1:8899 npm test -w @tidelock/sdk
+# Against devnet, funding test wallets from a keypair instead of the faucet:
+# TIDELOCK_E2E_RPC=https://api.devnet.solana.com TIDELOCK_E2E_FUNDER=<keypair.json> npm test -w @tidelock/sdk
 ```
 
 ## IDL and SDK regeneration
@@ -48,17 +50,19 @@ scripts/deploy-devnet.sh tidelock_airdrop
 scripts/deploy-devnet.sh tidelock_voter
 ```
 
-Rent is about 6.96 SOL per MB of program, and a deploy or upgrade
-temporarily needs the same again for the buffer (refunded afterwards):
+Measured on devnet (2026-12-19): a program account holds about 2.58 SOL of
+rent per MB, and a deploy also needs a temporary buffer of the same size
+(refunded when the deploy finishes):
 
-| Program | Size | Program rent | Peak while deploying |
-|---|---:|---:|---:|
-| tidelock_vesting | 425.5 KB | ≈ 2.96 SOL (0.35 already paid) | ≈ 5.6 SOL |
-| tidelock_airdrop | 254.2 KB | ≈ 1.77 SOL | ≈ 3.5 SOL |
-| tidelock_voter | 184.1 KB | ≈ 1.28 SOL | ≈ 2.6 SOL |
+| Program | Size | Program account balance |
+|---|---:|---:|
+| tidelock_vesting | 425.5 KB | 1.10 SOL |
+| tidelock_airdrop | 254.2 KB | 0.65 SOL |
+| tidelock_voter | 184.1 KB | 0.47 SOL |
 
-Deploying all three one after another needs about **8.7 SOL** in the wallet
-at the start. Record each deploy in `docs/DEPLOYMENTS.md`.
+Deploying all three cost 2.10 SOL in total. Keep about 3.5 SOL in the
+wallet before a full redeploy to cover the largest buffer. Record each
+deploy in `docs/DEPLOYMENTS.md`.
 
 ## Verifiable build
 

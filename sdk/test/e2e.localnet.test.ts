@@ -3,12 +3,17 @@
  * programs (`scripts/localnet.sh`). Skipped unless TIDELOCK_E2E_RPC is set:
  *
  *   TIDELOCK_E2E_RPC=http://127.0.0.1:8899 npm test -w @tidelock/sdk
+ *
+ * On devnet, where faucet airdrops are rate limited, set TIDELOCK_E2E_FUNDER
+ * to a keypair file; the test wallets are then funded by transfer from it.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   AccountRole,
   appendTransactionMessageInstructions,
   createSolanaRpc,
+  createKeyPairSignerFromBytes,
   createTransactionMessage,
   generateKeyPairSigner,
   getAddressEncoder,
@@ -43,12 +48,16 @@ import {
 } from '../src/index.js';
 
 const RPC = process.env.TIDELOCK_E2E_RPC;
+const FUNDER = process.env.TIDELOCK_E2E_FUNDER;
+// Public devnet RPC rate limits aggressive polling.
+const POLL_MS = RPC && /127\.0\.0\.1|localhost/.test(RPC) ? 500 : 2_000;
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const TOKEN = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA' as Address;
 const ATA = 'ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL' as Address;
 const SYSTEM = '11111111111111111111111111111111' as Address;
 const M = 1_000_000n;
 
-describe.skipIf(!RPC)('localnet end-to-end', () => {
+describe.skipIf(!RPC)('end-to-end (localnet or devnet)', () => {
   const rpc = createSolanaRpc(RPC ?? 'http://127.0.0.1:8899');
 
   async function send(payer: KeyPairSigner, ixs: Instruction[]) {
@@ -68,21 +77,43 @@ describe.skipIf(!RPC)('localnet end-to-end', () => {
     }
     const sig = getSignatureFromTransaction(tx);
     for (let i = 0; i < 60; i++) {
-      const st = (await rpc.getSignatureStatuses([sig]).send()).value[0];
+      await sleep(POLL_MS);
+      let st;
+      try {
+        st = (await rpc.getSignatureStatuses([sig]).send()).value[0];
+      } catch (e) {
+        if (String(e).includes('429')) continue;
+        throw e;
+      }
       if (st?.err) throw new Error(JSON.stringify(st.err, (_, v) => (typeof v === 'bigint' ? Number(v) : v)));
       if (st?.confirmationStatus === 'confirmed' || st?.confirmationStatus === 'finalized') return sig;
-      await new Promise((r) => setTimeout(r, 500));
     }
     throw new Error('not confirmed');
   }
 
-  async function funded() {
+  let funder: KeyPairSigner | undefined;
+  async function funded(sol: bigint) {
     const k = await generateKeyPairSigner();
+    if (FUNDER) {
+      funder ??= await createKeyPairSignerFromBytes(new Uint8Array(JSON.parse(readFileSync(FUNDER, 'utf8')) as number[]));
+      const from = funder;
+      await send(from, [
+        {
+          programAddress: SYSTEM,
+          accounts: [
+            { address: from.address, role: AccountRole.WRITABLE_SIGNER, signer: from } as never,
+            { address: k.address, role: AccountRole.WRITABLE },
+          ],
+          data: new Uint8Array([...getU32Encoder().encode(2), ...getU64Encoder().encode(sol)]),
+        },
+      ]);
+      return k;
+    }
     const sig = await rpc.requestAirdrop(k.address, lamports(10_000_000_000n)).send();
     for (let i = 0; i < 60; i++) {
       const st = (await rpc.getSignatureStatuses([sig]).send()).value[0];
       if (st?.confirmationStatus === 'confirmed' || st?.confirmationStatus === 'finalized') return k;
-      await new Promise((r) => setTimeout(r, 500));
+      await sleep(POLL_MS);
     }
     throw new Error('airdrop failed');
   }
@@ -110,10 +141,10 @@ describe.skipIf(!RPC)('localnet end-to-end', () => {
 
   const balance = async (a: Address) => BigInt((await rpc.getTokenAccountBalance(a).send()).value.amount);
 
-  it('runs a launch: project, schedules, claims, airdrops', { timeout: 120_000 }, async () => {
-    const admin = await funded();
-    const alice = await funded();
-    const bob = await funded();
+  it('runs a launch: project, schedules, claims, airdrops', { timeout: 600_000 }, async () => {
+    const admin = await funded(300_000_000n);
+    const alice = await funded(50_000_000n);
+    const bob = await funded(50_000_000n);
 
     // Mint with 6 decimals, 1M tokens to the admin.
     const mint = await generateKeyPairSigner();
