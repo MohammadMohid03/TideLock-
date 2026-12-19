@@ -1,0 +1,10 @@
+# Never upload local keys, secrets or build output from a CLI deploy.
+demo/
+keys/
+*-keypair.json
+.env*
+!.env.example
+target/
+**/node_modules/
+**/.next/
+validator.log
