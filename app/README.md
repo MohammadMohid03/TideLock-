@@ -26,6 +26,9 @@ To use a local validator instead of devnet:
 
 ## Deploy (Vercel)
 
+Live at **https://tidelock-sepia.vercel.app**. Every push to `main` deploys to production through the
+Vercel GitHub integration.
+
 1. Import the GitHub repo in Vercel, set **Root Directory** to `app`
    (framework: Next.js; the npm workspace is detected, `prebuild` builds the SDK).
 2. Environment variables: `NEXT_PUBLIC_RPC_URL`, `NEXT_PUBLIC_CLUSTER=devnet`,
@@ -33,4 +36,7 @@ To use a local validator instead of devnet:
    authority's devnet keypair as a JSON byte array; keep it funded with a
    little devnet SOL for account rent).
 
-Or from the CLI: `npx vercel --cwd app` then `npx vercel --prod --cwd app`.
+Or from the CLI, at the repo root (not in `app/`, which would leave the SDK
+workspace out of the upload): `npx vercel link`, set the project's Root
+Directory to `app`, then `npx vercel --prod`. `.vercelignore` keeps keys and
+local env files out of CLI uploads.

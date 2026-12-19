@@ -46,6 +46,20 @@ TIDELOCK_E2E_FUNDER=~/.config/solana/tidelock-devnet.json \
 
 The funder pays about 0.4 SOL per run to fund throwaway test wallets.
 
+## Dashboard
+
+| Item | Value |
+|---|---|
+| Production URL | [tidelock-sepia.vercel.app](https://tidelock-sepia.vercel.app) |
+| Host | Vercel project `tidelock`, Root Directory `app`, deploys on every push to `main` |
+| Environment | `NEXT_PUBLIC_RPC_URL` (devnet), `NEXT_PUBLIC_CLUSTER=devnet`, `NEXT_PUBLIC_DEMO_MINT`, `DEMO_FAUCET_SECRET` (sensitive) |
+
+First deployed 2026-12-19 from commit `4a0fb11`. The live `/api/faucet`
+minted 10,000 TIDE to a test address (tx
+[`4iUtpRfc…8L9Drvb`](https://explorer.solana.com/tx/4iUtpRfcCH8rsXZWz7Xhw9TvsRTo86YWNia7JM6YU7p2zJJ9ogF9zqaGCD8cq7dDVANe615oiyYPKZJmX8L9Drvb?cluster=devnet)).
+The faucet authority pays about 0.002 SOL of rent per new token account; it
+holds about 1.2 devnet SOL.
+
 ## Demo token (devnet)
 
 | Item | Address |

@@ -9,6 +9,9 @@ Next.js dashboard.
 > **Devnet only.** Tidelock is unaudited portfolio software. It has never
 > been deployed to mainnet and holds no real funds.
 
+**Live demo:** [tidelock-sepia.vercel.app](https://tidelock-sepia.vercel.app) (devnet; set your wallet to Devnet and
+get test tokens from the [faucet page](https://tidelock-sepia.vercel.app/faucet)).
+
 ![Tidelock dashboard](docs/img/home.png)
 
 ## Features
