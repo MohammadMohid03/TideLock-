@@ -11,6 +11,8 @@ path = "lib.rs"
 
 [dev-dependencies]
 anchor-lang.workspace = true
+anchor-spl.workspace = true
+proptest.workspace = true
 litesvm.workspace = true
 solana-instruction.workspace = true
 solana-keypair.workspace = true

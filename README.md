@@ -7,8 +7,8 @@ vesting positions, with a TypeScript SDK and a live dashboard.
 > **Devnet only.** Tidelock has never been deployed to mainnet and holds no
 > real funds.
 
-**Status:** Phase 0 complete: workspace, CI and first devnet deploy. Next is
-Phase 1 (vesting core). See [PLAN.md](PLAN.md) and
+**Status:** Phase 1 (vesting core) complete; staking, airdrops, governance
+and the dashboard follow. See [PLAN.md](PLAN.md) and
 [docs/DEPLOYMENTS.md](docs/DEPLOYMENTS.md).
 
 ## Programs

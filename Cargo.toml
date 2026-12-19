@@ -17,7 +17,15 @@ authors = ["Mohammad Mohid"]
 [workspace.dependencies]
 # Anchor 1.2 supports two Solana crate cohorts; v4 matches LiteSVM 0.18.
 anchor-lang = { version = "=1.2.2", default-features = false, features = ["solana-v4"] }
+anchor-spl = { version = "=1.2.2", default-features = false, features = [
+    "solana-v4",
+    "token",
+    "token_2022",
+    "token_2022_extensions",
+    "associated_token",
+] }
 litesvm = "0.18.4"
+proptest = "1.12"
 solana-instruction = "3"
 solana-keypair = "3.1"
 solana-message = "4.2"
@@ -32,6 +40,8 @@ debug = 0
 debug = 0
 
 [profile.release]
+# Size matters on chain: program rent is ~7 SOL per MB.
+opt-level = "s"
 overflow-checks = true
 lto = "fat"
 codegen-units = 1
