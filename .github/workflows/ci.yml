@@ -53,3 +53,17 @@ jobs:
           name: programs
           path: target/deploy/*.so
           if-no-files-found: error
+
+  sdk:
+    name: SDK (typecheck, test, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit -p sdk/tsconfig.json
+      - run: npm test -w @tidelock/sdk
+      - run: npm run build -w @tidelock/sdk

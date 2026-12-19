@@ -85,4 +85,26 @@ mod tests {
         let one = build_levels(vec![leaves[0]]);
         assert!(verify(&[], &one[0][0], leaves[0]));
     }
+
+    /// Fixed vector shared with the TypeScript SDK (sdk/test/merkle.test.ts).
+    #[test]
+    fn cross_language_vector() {
+        let users: Vec<Pubkey> = (1u8..=5).map(|b| Pubkey::new_from_array([b; 32])).collect();
+        let leaves: Vec<[u8; 32]> = users
+            .iter()
+            .enumerate()
+            .map(|(i, u)| leaf(i as u64, u, 1_000 * (i as u64 + 1)))
+            .collect();
+        let levels = build_levels(leaves);
+        let root = levels.last().unwrap()[0];
+        let hex: String = root.iter().map(|b| format!("{b:02x}")).collect();
+        println!("root {hex}");
+        let id = crate::schedule_id(&Pubkey::new_from_array([9; 32]), 3);
+        println!("schedule_id {id}");
+        assert_eq!(hex, VECTOR_ROOT);
+        assert_eq!(id, VECTOR_SCHEDULE_ID);
+    }
+
+    const VECTOR_ROOT: &str = "94725d818fd1ddbf93bdbfd7239b08eccee6957040ac3c1ba6b4ca5e2ae4e1f6";
+    const VECTOR_SCHEDULE_ID: u64 = 8_606_089_866_220_732_425;
 }

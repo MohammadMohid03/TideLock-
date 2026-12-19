@@ -1,0 +1,570 @@
+{
+  "address": "77CvB7QtUU2GMzs3jZAd2WXiAxyAU4t3KygMoi6ZzNi",
+  "metadata": {
+    "name": "tidelock_voter",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Tidelock SPL Governance (Realms) voter-weight plugin (Anchor).",
+    "repository": "https://github.com/MohammadMohid03/TideLock-"
+  },
+  "instructions": [
+    {
+      "name": "create_registrar",
+      "docs": [
+        "Links a realm's governing mint to a Tidelock vesting project. Only",
+        "the realm authority may do this."
+      ],
+      "discriminator": [
+        132,
+        235,
+        36,
+        49,
+        139,
+        66,
+        202,
+        69
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "realm_authority",
+          "signer": true
+        },
+        {
+          "name": "realm"
+        },
+        {
+          "name": "governance_program"
+        },
+        {
+          "name": "governing_token_mint"
+        },
+        {
+          "name": "vesting_project"
+        },
+        {
+          "name": "registrar",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  97,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "realm"
+              },
+              {
+                "kind": "account",
+                "path": "governing_token_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_voter_weight_record",
+      "docs": [
+        "Creates an owner's (empty) voter weight record."
+      ],
+      "discriminator": [
+        184,
+        249,
+        133,
+        178,
+        88,
+        152,
+        250,
+        186
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "registrar"
+        },
+        {
+          "name": "voter_weight_record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  111,
+                  116,
+                  101,
+                  114,
+                  45,
+                  119,
+                  101,
+                  105,
+                  103,
+                  104,
+                  116,
+                  45,
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "registrar.realm",
+                "account": "Registrar"
+              },
+              {
+                "kind": "account",
+                "path": "registrar.governing_token_mint",
+                "account": "Registrar"
+              },
+              {
+                "kind": "arg",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "owner",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
+      "name": "update_voter_weight_record",
+      "docs": [
+        "Recomputes the owner's weight from their schedules and stake",
+        "positions (remaining accounts, strictly ascending by address). Valid",
+        "for the current slot only."
+      ],
+      "discriminator": [
+        45,
+        185,
+        3,
+        36,
+        109,
+        190,
+        115,
+        169
+      ],
+      "accounts": [
+        {
+          "name": "registrar"
+        },
+        {
+          "name": "voter_weight_record",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  111,
+                  116,
+                  101,
+                  114,
+                  45,
+                  119,
+                  101,
+                  105,
+                  103,
+                  104,
+                  116,
+                  45,
+                  114,
+                  101,
+                  99,
+                  111,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "registrar.realm",
+                "account": "Registrar"
+              },
+              {
+                "kind": "account",
+                "path": "registrar.governing_token_mint",
+                "account": "Registrar"
+              },
+              {
+                "kind": "account",
+                "path": "voter_weight_record.governing_token_owner",
+                "account": "VoterWeightRecord"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Registrar",
+      "discriminator": [
+        193,
+        202,
+        205,
+        51,
+        78,
+        168,
+        150,
+        128
+      ]
+    },
+    {
+      "name": "VoterWeightRecord",
+      "discriminator": [
+        46,
+        249,
+        155,
+        75,
+        153,
+        248,
+        116,
+        9
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "VoterWeightUpdated",
+      "discriminator": [
+        16,
+        37,
+        177,
+        250,
+        194,
+        55,
+        112,
+        195
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidRealm",
+      "msg": "Account is not a realm of the governance program"
+    },
+    {
+      "code": 6001,
+      "name": "NotRealmAuthority",
+      "msg": "Signer is not the realm authority"
+    },
+    {
+      "code": 6002,
+      "name": "MintNotInRealm",
+      "msg": "Mint is not the realm's community or council mint"
+    },
+    {
+      "code": 6003,
+      "name": "ProjectMintMismatch",
+      "msg": "Vesting project is for another mint"
+    },
+    {
+      "code": 6004,
+      "name": "UnsortedInputs",
+      "msg": "Input accounts must be unique and in ascending order"
+    },
+    {
+      "code": 6005,
+      "name": "TooManyInputs",
+      "msg": "Too many input accounts"
+    },
+    {
+      "code": 6006,
+      "name": "InvalidInput",
+      "msg": "Account is not a Tidelock schedule or stake position"
+    },
+    {
+      "code": 6007,
+      "name": "ForeignSchedule",
+      "msg": "Schedule belongs to another project or owner"
+    },
+    {
+      "code": 6008,
+      "name": "OrphanStake",
+      "msg": "Stake position does not match a schedule passed in"
+    },
+    {
+      "code": 6009,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    }
+  ],
+  "types": [
+    {
+      "name": "Project",
+      "docs": [
+        "A token project: one mint, one vault, one admin.",
+        "",
+        "Vault accounting: `vault balance ≥ unallocated + obligated` at all times.",
+        "`obligated` is what live schedules still owe (`total − released −",
+        "clawed_back` summed); `unallocated` is funded but not yet assigned."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Admin (intended to be a multisig)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Proposed admin; `Pubkey::default()` when none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "docs": [
+              "Admin at creation; part of the PDA seeds, never changes."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "docs": [
+              "Token account that receives clawed-back tokens."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "unallocated",
+            "type": "u64"
+          },
+          {
+            "name": "obligated",
+            "type": "u64"
+          },
+          {
+            "name": "schedules_created",
+            "type": "u64"
+          },
+          {
+            "name": "total_released",
+            "type": "u64"
+          },
+          {
+            "name": "total_clawed_back",
+            "type": "u64"
+          },
+          {
+            "name": "freeze_authority_set",
+            "docs": [
+              "The mint has a freeze authority (clients should warn)."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "has_transfer_fee",
+            "docs": [
+              "The mint charges a Token-2022 transfer fee."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Registrar",
+      "docs": [
+        "Plugin configuration for one realm and governing mint."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "governance_program_id",
+            "type": "pubkey"
+          },
+          {
+            "name": "realm",
+            "type": "pubkey"
+          },
+          {
+            "name": "governing_token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "vesting_project",
+            "type": "pubkey"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VoterWeightAction",
+      "docs": [
+        "Action a voter weight was computed for (spl-governance-addin-api)."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "CastVote"
+          },
+          {
+            "name": "CommentProposal"
+          },
+          {
+            "name": "CreateGovernance"
+          },
+          {
+            "name": "CreateProposal"
+          },
+          {
+            "name": "SignOffProposal"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VoterWeightRecord",
+      "docs": [
+        "The addin-api record; the Anchor discriminator of an account named",
+        "`VoterWeightRecord` is exactly the one spl-governance expects."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "realm",
+            "type": "pubkey"
+          },
+          {
+            "name": "governing_token_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "governing_token_owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "voter_weight",
+            "type": "u64"
+          },
+          {
+            "name": "voter_weight_expiry",
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "weight_action",
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "VoterWeightAction"
+                }
+              }
+            }
+          },
+          {
+            "name": "weight_action_target",
+            "type": {
+              "option": "pubkey"
+            }
+          },
+          {
+            "name": "reserved",
+            "type": {
+              "array": [
+                "u8",
+                8
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VoterWeightUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "weight",
+            "type": "u64"
+          },
+          {
+            "name": "schedules",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}

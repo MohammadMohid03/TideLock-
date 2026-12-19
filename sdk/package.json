@@ -1,0 +1,45 @@
+{
+  "name": "@tidelock/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for the Tidelock Solana token launch suite: vesting, staking, OTC, Merkle airdrops and a Realms voter plugin (devnet).",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MohammadMohid03/TideLock-.git",
+    "directory": "sdk"
+  },
+  "keywords": ["solana", "vesting", "airdrop", "merkle", "token-2022", "anchor", "codama", "realms"],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@solana/kit": "^8.7.0"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1"
+  },
+  "devDependencies": {
+    "@codama/nodes-from-anchor": "^1.5.7",
+    "@codama/renderers-js": "^2.9.1",
+    "@solana/kit": "^8.7.0",
+    "@types/node": "^22.15.0",
+    "codama": "^1.11.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

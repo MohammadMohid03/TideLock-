@@ -1,0 +1,15 @@
+{
+  "name": "tidelock",
+  "private": true,
+  "workspaces": [
+    "sdk",
+    "app"
+  ],
+  "scripts": {
+    "sdk:generate": "npm run generate -w @tidelock/sdk",
+    "sdk:build": "npm run build -w @tidelock/sdk",
+    "sdk:test": "npm test -w @tidelock/sdk",
+    "app:dev": "npm run dev -w tidelock-app",
+    "app:build": "npm run build -w tidelock-app"
+  }
+}

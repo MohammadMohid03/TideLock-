@@ -1,0 +1,785 @@
+{
+  "address": "CCtuhdeCfpRFnj3JSXTpniSzs7cYtzajoKYC8imoerSw",
+  "metadata": {
+    "name": "tidelock_airdrop",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Tidelock Merkle airdrop distributor (Anchor).",
+    "repository": "https://github.com/MohammadMohid03/TideLock-"
+  },
+  "instructions": [
+    {
+      "name": "claim",
+      "docs": [
+        "Claims leaf `index`. Instant airdrops pay `destination`; vesting",
+        "airdrops create the claimant's schedule (the claimant pays its rent)."
+      ],
+      "discriminator": [
+        62,
+        198,
+        214,
+        193,
+        213,
+        159,
+        108,
+        210
+      ],
+      "accounts": [
+        {
+          "name": "claimant",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "distributor",
+          "writable": true
+        },
+        {
+          "name": "bitmap",
+          "writable": true,
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "destination",
+          "docs": [
+            "Instant airdrops: where the tokens go."
+          ],
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "vesting_program",
+          "docs": [
+            "Vesting airdrops: the vesting program and accounts."
+          ],
+          "optional": true,
+          "address": "9LQosGsL13Knq2rUTswkuyegrdkDe4HHrmDQmWTUuTnL"
+        },
+        {
+          "name": "vesting_project",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "vesting_vault",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "schedule",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "token_program",
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "proof",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "close_distributor",
+      "docs": [
+        "After `close_ts` the admin recovers unclaimed tokens and all rent."
+      ],
+      "discriminator": [
+        202,
+        56,
+        180,
+        143,
+        46,
+        104,
+        106,
+        112
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "distributor",
+          "writable": true
+        },
+        {
+          "name": "bitmap",
+          "writable": true,
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "distributor"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "relations": [
+            "distributor"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "create_distributor",
+      "docs": [
+        "Creates and funds a distributor. Pass `vesting_project` (and terms)",
+        "to make every claim a vesting schedule in that project."
+      ],
+      "discriminator": [
+        184,
+        103,
+        26,
+        71,
+        141,
+        64,
+        49,
+        177
+      ],
+      "accounts": [
+        {
+          "name": "admin",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "distributor",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  105,
+                  115,
+                  116,
+                  114,
+                  105,
+                  98,
+                  117,
+                  116,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "admin"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              },
+              {
+                "kind": "arg",
+                "path": "id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  100,
+                  105,
+                  115,
+                  116,
+                  114,
+                  105,
+                  98,
+                  117,
+                  116,
+                  111,
+                  114,
+                  95,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "distributor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bitmap",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  108,
+                  97,
+                  105,
+                  109,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "distributor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "source",
+          "writable": true
+        },
+        {
+          "name": "vesting_project",
+          "docs": [
+            "Required for vesting airdrops."
+          ],
+          "optional": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "id",
+          "type": "u64"
+        },
+        {
+          "name": "merkle_root",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "max_total",
+          "type": "u64"
+        },
+        {
+          "name": "max_claims",
+          "type": "u32"
+        },
+        {
+          "name": "close_ts",
+          "type": "i64"
+        },
+        {
+          "name": "vesting",
+          "type": {
+            "option": {
+              "defined": {
+                "name": "VestingTerms"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "ClaimBitmap",
+      "discriminator": [
+        61,
+        25,
+        148,
+        196,
+        164,
+        208,
+        65,
+        169
+      ]
+    },
+    {
+      "name": "Distributor",
+      "discriminator": [
+        90,
+        90,
+        217,
+        147,
+        6,
+        32,
+        135,
+        4
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "AirdropClaimed",
+      "discriminator": [
+        125,
+        251,
+        195,
+        183,
+        202,
+        126,
+        89,
+        68
+      ]
+    },
+    {
+      "name": "DistributorClosed",
+      "discriminator": [
+        46,
+        200,
+        32,
+        36,
+        107,
+        28,
+        194,
+        107
+      ]
+    },
+    {
+      "name": "DistributorCreated",
+      "discriminator": [
+        46,
+        236,
+        214,
+        20,
+        159,
+        117,
+        177,
+        233
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidProof",
+      "msg": "Invalid Merkle proof"
+    },
+    {
+      "code": 6001,
+      "name": "AlreadyClaimed",
+      "msg": "Already claimed"
+    },
+    {
+      "code": 6002,
+      "name": "IndexOutOfRange",
+      "msg": "Index is outside the distributor"
+    },
+    {
+      "code": 6003,
+      "name": "ExceedsFunding",
+      "msg": "Claims would exceed the funded amount"
+    },
+    {
+      "code": 6004,
+      "name": "InvalidSettings",
+      "msg": "Distributor settings are invalid"
+    },
+    {
+      "code": 6005,
+      "name": "TooEarlyToClose",
+      "msg": "Distributor cannot be closed yet"
+    },
+    {
+      "code": 6006,
+      "name": "VestingAccountsRequired",
+      "msg": "Vesting accounts are required for this distributor"
+    },
+    {
+      "code": 6007,
+      "name": "WrongVestingProject",
+      "msg": "Vesting project does not match"
+    },
+    {
+      "code": 6008,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6009,
+      "name": "DestinationRequired",
+      "msg": "A destination token account is required for this distributor"
+    }
+  ],
+  "types": [
+    {
+      "name": "AirdropClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "distributor",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "claimant",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "vested",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ClaimBitmap",
+      "docs": [
+        "Bitmap account header (claim bits follow it)."
+      ],
+      "serialization": "bytemuck",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "distributor",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Distributor",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "bitmap",
+            "type": "pubkey"
+          },
+          {
+            "name": "id",
+            "type": "u64"
+          },
+          {
+            "name": "merkle_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "max_claims",
+            "type": "u32"
+          },
+          {
+            "name": "num_claimed",
+            "type": "u32"
+          },
+          {
+            "name": "funded",
+            "docs": [
+              "Tokens that arrived in the vault (net of transfer fees)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_claimed",
+            "docs": [
+              "Sum of claimed leaf amounts (`≤ funded`)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "close_ts",
+            "docs": [
+              "After this the admin may close and recover the rest."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "vesting_project",
+            "docs": [
+              "Vesting project for vesting airdrops; `Pubkey::default()` = instant."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "vesting",
+            "type": {
+              "defined": {
+                "name": "VestingTerms"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DistributorClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "distributor",
+            "type": "pubkey"
+          },
+          {
+            "name": "returned",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DistributorCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "distributor",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "funded",
+            "type": "u64"
+          },
+          {
+            "name": "max_claims",
+            "type": "u32"
+          },
+          {
+            "name": "vesting",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Project",
+      "docs": [
+        "A token project: one mint, one vault, one admin.",
+        "",
+        "Vault accounting: `vault balance ≥ unallocated + obligated` at all times.",
+        "`obligated` is what live schedules still owe (`total − released −",
+        "clawed_back` summed); `unallocated` is funded but not yet assigned."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "admin",
+            "docs": [
+              "Admin (intended to be a multisig)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "pending_admin",
+            "docs": [
+              "Proposed admin; `Pubkey::default()` when none."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "creator",
+            "docs": [
+              "Admin at creation; part of the PDA seeds, never changes."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury",
+            "docs": [
+              "Token account that receives clawed-back tokens."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "unallocated",
+            "type": "u64"
+          },
+          {
+            "name": "obligated",
+            "type": "u64"
+          },
+          {
+            "name": "schedules_created",
+            "type": "u64"
+          },
+          {
+            "name": "total_released",
+            "type": "u64"
+          },
+          {
+            "name": "total_clawed_back",
+            "type": "u64"
+          },
+          {
+            "name": "freeze_authority_set",
+            "docs": [
+              "The mint has a freeze authority (clients should warn)."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "has_transfer_fee",
+            "docs": [
+              "The mint charges a Token-2022 transfer fee."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VestingTerms",
+      "docs": [
+        "Vesting terms applied to every claim of a vesting airdrop."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "cliff_ts",
+            "type": "i64"
+          },
+          {
+            "name": "end_ts",
+            "type": "i64"
+          },
+          {
+            "name": "period_secs",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}
