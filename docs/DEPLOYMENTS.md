@@ -60,6 +60,16 @@ minted 10,000 TIDE to a test address (tx
 The faucet authority pays about 0.002 SOL of rent per new token account; it
 holds about 1.2 devnet SOL.
 
+## SDK package
+
+| Item | Value |
+|---|---|
+| npm | [`tidelock-sdk`](https://www.npmjs.com/package/tidelock-sdk) 0.1.0, published 2026-12-19 |
+| Publish | `npm publish -w tidelock-sdk --access public` from the repo root (`prepublishOnly` builds `dist/`; npm asks for 2FA) |
+
+A fresh install from the registry was checked: it imports, builds a Merkle
+tree and exposes the generated instruction builders.
+
 ## Demo token (devnet)
 
 | Item | Address |

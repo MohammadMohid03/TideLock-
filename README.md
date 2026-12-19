@@ -11,6 +11,7 @@ Next.js dashboard.
 
 **Live demo:** [tidelock-sepia.vercel.app](https://tidelock-sepia.vercel.app) (devnet; set your wallet to Devnet and
 get test tokens from the [faucet page](https://tidelock-sepia.vercel.app/faucet)).
+**SDK on npm:** [`tidelock-sdk`](https://www.npmjs.com/package/tidelock-sdk) (`npm install tidelock-sdk @solana/kit`).
 
 ![Tidelock dashboard](docs/img/home.png)
 

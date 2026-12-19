@@ -1,5 +1,7 @@
 # tidelock-sdk
 
+[![npm](https://img.shields.io/npm/v/tidelock-sdk)](https://www.npmjs.com/package/tidelock-sdk)
+
 TypeScript SDK for [Tidelock](https://github.com/MohammadMohid03/TideLock-),
 a Solana token launch suite: vesting with clawback, staking of locked
 tokens, OTC sales of vesting positions, Merkle airdrops (instant or
