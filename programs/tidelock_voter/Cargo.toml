@@ -1,0 +1,36 @@
+[package]
+name = "tidelock-voter"
+description = "Tidelock SPL Governance (Realms) voter-weight plugin (Anchor)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "tidelock_voter"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+# Cargo's unused-dependency lint does not see crates reached only through
+# attribute and macro_rules expansion (`#[program]`, `declare_id!`), which is
+# how an Anchor program uses anchor-lang.
+[lints.cargo]
+unused_dependencies = "allow"

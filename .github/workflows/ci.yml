@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # Keep build output in the workspace so rust-cache can cache it (the
+  # scripts default to a Linux-filesystem dir meant for WSL).
+  CARGO_TARGET_DIR: ${{ github.workspace }}/target
+  AGAVE_VERSION: "4.4.2"
+
+jobs:
+  lint:
+    name: fmt + clippy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/rust
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test:
+    name: build programs + LiteSVM tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/rust
+      - uses: ./.github/actions/solana
+      - name: Build programs (cargo build-sbf)
+        run: scripts/build-programs.sh
+      - name: Tests
+        run: cargo test --workspace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: programs
+          path: target/deploy/*.so
+          if-no-files-found: error

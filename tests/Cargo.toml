@@ -1,0 +1,22 @@
+[package]
+name = "tidelock-tests"
+description = "LiteSVM integration tests for the Tidelock programs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dev-dependencies]
+anchor-lang.workspace = true
+litesvm.workspace = true
+solana-instruction.workspace = true
+solana-keypair.workspace = true
+solana-message.workspace = true
+solana-signer.workspace = true
+solana-transaction.workspace = true
+tidelock-airdrop = { path = "../programs/tidelock_airdrop", features = ["no-entrypoint"] }
+tidelock-vesting = { path = "../programs/tidelock_vesting", features = ["no-entrypoint"] }
+tidelock-voter = { path = "../programs/tidelock_voter", features = ["no-entrypoint"] }

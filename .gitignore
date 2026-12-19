@@ -1,0 +1,32 @@
+# Keys are never committed: program keypairs live in keys/ (and a backup in
+# ~/tidelock-keys inside WSL); wallets live in ~/.config/solana.
+*-keypair.json
+/keys/
+.env
+.env*
+!.env.example
+
+# Local demo state (localnet keys, configs)
+/demo/
+
+# Rust / Anchor build output
+/target
+**/target
+**/*.rs.bk
+.anchor
+test-ledger
+
+# Node
+node_modules
+.next
+out
+dist
+*.tsbuildinfo
+.vercel
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode
+.idea

@@ -1,0 +1,26 @@
+name: Agave toolchain
+description: Installs the Agave release (solana CLI, cargo build-sbf, platform tools), cached.
+
+runs:
+  using: composite
+  steps:
+    - name: Cache Agave and platform tools
+      id: agave-cache
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.local/share/solana
+          ~/.cache/solana
+        key: agave-${{ runner.os }}-${{ env.AGAVE_VERSION }}
+    - name: Install Agave
+      if: steps.agave-cache.outputs.cache-hit != 'true'
+      shell: bash
+      run: sh -c "$(curl -sSfL https://release.anza.xyz/v${AGAVE_VERSION}/install)"
+    - name: Add Agave to PATH
+      shell: bash
+      run: echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+    - name: Versions
+      shell: bash
+      run: |
+        solana --version
+        cargo build-sbf --version
