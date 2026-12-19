@@ -7,6 +7,7 @@ import {
   claimable,
   findListingPda,
   findStakePositionPda,
+  parseAmount,
   vesting,
   TIDELOCK_VESTING_PROGRAM_ADDRESS,
 } from '@tidelock/sdk';
@@ -131,7 +132,7 @@ function ScheduleCard({
   const list = () =>
     run('List for sale', async () => {
       const q = await fetchMint(quote as Address);
-      const units = BigInt(Math.round(Number(price) * 10 ** q.decimals));
+      const units = parseAmount(price, q.decimals);
       return [
         await vesting.getListInstructionAsync({
           beneficiary: signer,
@@ -238,7 +239,7 @@ function StakeBox({
 
   const stake = () =>
     run('Stake', async () => {
-      const units = BigInt(Math.round(Number(amount) * 10 ** mint.decimals));
+      const units = parseAmount(amount, mint.decimals);
       return [
         await vesting.getStakeInstructionAsync({
           beneficiary: signer,
