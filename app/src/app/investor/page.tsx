@@ -10,7 +10,7 @@ import {
   parseAmount,
   vesting,
   TIDELOCK_VESTING_PROGRAM_ADDRESS,
-} from '@tidelock/sdk';
+} from 'tidelock-sdk';
 import { VestingChart } from '@/components/VestingChart';
 import { ConnectPrompt } from '@/components/ConnectPrompt';
 import { schedulesOfBeneficiary, termsOf, type ScheduleAccount } from '@/lib/schedules';

@@ -11,7 +11,7 @@ import {
   parseAmount,
   validateLinear,
   vesting,
-} from '@tidelock/sdk';
+} from 'tidelock-sdk';
 import { ConnectPrompt } from '@/components/ConnectPrompt';
 import { projectsOfAdmin, schedulesOfProject, type ScheduleAccount } from '@/lib/schedules';
 import { createAtaIdempotentIx, fetchMint, findAta, nowSecs, rpc, tokenBalance, type MintInfo } from '@/lib/solana';

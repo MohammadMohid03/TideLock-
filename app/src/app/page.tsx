@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { TIDELOCK_AIRDROP_PROGRAM_ADDRESS, TIDELOCK_VESTING_PROGRAM_ADDRESS, TIDELOCK_VOTER_PROGRAM_ADDRESS } from '@tidelock/sdk';
+import { TIDELOCK_AIRDROP_PROGRAM_ADDRESS, TIDELOCK_VESTING_PROGRAM_ADDRESS, TIDELOCK_VOTER_PROGRAM_ADDRESS } from 'tidelock-sdk';
 import { explorer } from '@/lib/config';
 
 const FEATURES = [

@@ -114,6 +114,6 @@ export async function confirm(sig: string, timeoutMs = 45_000): Promise<void> {
   throw new Error('Timed out waiting for confirmation');
 }
 
-export { explainTransactionError as errorMessage } from '@tidelock/sdk';
+export { explainTransactionError as errorMessage } from 'tidelock-sdk';
 
 export const nowSecs = () => BigInt(Math.floor(Date.now() / 1000));

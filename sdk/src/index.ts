@@ -1,5 +1,5 @@
 /**
- * @tidelock/sdk: typed clients (generated with Codama from the Anchor IDLs)
+ * tidelock-sdk: typed clients (generated with Codama from the Anchor IDLs)
  * plus helpers for vesting math, Merkle airdrops, CSV import and PDAs.
  *
  * Devnet only: the programs are unaudited portfolio software.

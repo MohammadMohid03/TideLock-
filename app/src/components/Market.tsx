@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { getBase58Decoder, type Address, type TransactionSendingSigner } from '@solana/kit';
-import { findStakePositionPda, vesting, TIDELOCK_VESTING_PROGRAM_ADDRESS } from '@tidelock/sdk';
+import { findStakePositionPda, vesting, TIDELOCK_VESTING_PROGRAM_ADDRESS } from 'tidelock-sdk';
 import { createAtaIdempotentIx, fetchMint, findAta, nowSecs, rpc, type MintInfo } from '@/lib/solana';
 import { termsOf } from '@/lib/schedules';
 import { useTx } from '@/lib/useSigner';

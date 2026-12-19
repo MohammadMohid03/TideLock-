@@ -1,6 +1,6 @@
 'use client';
 
-import { vestingCurve, type ScheduleTerms } from '@tidelock/sdk';
+import { vestingCurve, type ScheduleTerms } from 'tidelock-sdk';
 import { dateShort } from '@/lib/format';
 
 /** SVG area chart of a vesting curve with a "now" marker. */

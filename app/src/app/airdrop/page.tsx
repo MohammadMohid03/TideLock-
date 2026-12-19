@@ -18,7 +18,7 @@ import {
   vesting,
   TIDELOCK_VESTING_PROGRAM_ADDRESS,
   type AirdropEntry,
-} from '@tidelock/sdk';
+} from 'tidelock-sdk';
 import { ConnectPrompt } from '@/components/ConnectPrompt';
 import { createAtaIdempotentIx, fetchMint, findAta, nowSecs, rpc, type MintInfo } from '@/lib/solana';
 import { useAccount, useSigner, useTx } from '@/lib/useSigner';

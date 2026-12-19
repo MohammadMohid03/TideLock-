@@ -32,7 +32,7 @@ get test tokens from the [faucet page](https://tidelock-sepia.vercel.app/faucet)
 flowchart LR
   subgraph Clients
     UI[Next.js dashboard<br/>Wallet Standard]
-    SDK["@tidelock/sdk<br/>Codama clients + helpers"]
+    SDK["tidelock-sdk<br/>Codama clients + helpers"]
   end
   subgraph Solana["Solana (devnet)"]
     V[tidelock_vesting<br/>projects · schedules · staking · OTC]
@@ -86,7 +86,7 @@ Security self-review with threat model, invariants and fixed findings:
 programs/   tidelock_vesting, tidelock_airdrop, tidelock_voter (Anchor 1.2)
 tests/      LiteSVM integration tests, compute-unit report, invariant fuzzer
 idl/        Anchor IDLs (input for Codama)
-sdk/        @tidelock/sdk: generated clients, vesting math, Merkle, CSV, PDAs
+sdk/        tidelock-sdk: generated clients, vesting math, Merkle, CSV, PDAs
 app/        Next.js 16 dashboard + demo faucet API
 scripts/    build, test, lint, localnet, deploy, upgrade authority, clean (WSL/Linux)
 docs/       deployments, compute units, airdrop costs, security, operations

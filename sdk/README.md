@@ -1,4 +1,4 @@
-# @tidelock/sdk
+# tidelock-sdk
 
 TypeScript SDK for [Tidelock](https://github.com/MohammadMohid03/TideLock-),
 a Solana token launch suite: vesting with clawback, staking of locked
@@ -15,7 +15,7 @@ always match the programs.
 ## Install
 
 ```sh
-npm install @tidelock/sdk @solana/kit
+npm install tidelock-sdk @solana/kit
 ```
 
 ## What's inside
@@ -32,7 +32,7 @@ npm install @tidelock/sdk @solana/kit
 
 ```ts
 import { createSolanaRpc, address } from '@solana/kit';
-import { vesting, findProjectPda, findSchedulePda, claimable } from '@tidelock/sdk';
+import { vesting, findProjectPda, findSchedulePda, claimable } from 'tidelock-sdk';
 
 const rpc = createSolanaRpc('https://api.devnet.solana.com');
 const [project] = await findProjectPda(mint, creator);
@@ -46,7 +46,7 @@ const ix = await vesting.getClaimInstructionAsync({ beneficiary: signer, schedul
 ## Example: build an airdrop
 
 ```ts
-import { parseAirdropCsv, MerkleTree, toHex } from '@tidelock/sdk';
+import { parseAirdropCsv, MerkleTree, toHex } from 'tidelock-sdk';
 
 const { entries, errors, total } = parseAirdropCsv(csvText, 6);
 const tree = new MerkleTree(entries);

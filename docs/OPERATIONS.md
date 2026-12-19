@@ -24,9 +24,9 @@ npm run app:build                  # dashboard production build
 
 ```sh
 scripts/localnet.sh                # validator with the 3 programs at their real ids
-TIDELOCK_E2E_RPC=http://127.0.0.1:8899 npm test -w @tidelock/sdk
+TIDELOCK_E2E_RPC=http://127.0.0.1:8899 npm test -w tidelock-sdk
 # Against devnet, funding test wallets from a keypair instead of the faucet:
-# TIDELOCK_E2E_RPC=https://api.devnet.solana.com TIDELOCK_E2E_FUNDER=<keypair.json> npm test -w @tidelock/sdk
+# TIDELOCK_E2E_RPC=https://api.devnet.solana.com TIDELOCK_E2E_FUNDER=<keypair.json> npm test -w tidelock-sdk
 ```
 
 ## IDL and SDK regeneration

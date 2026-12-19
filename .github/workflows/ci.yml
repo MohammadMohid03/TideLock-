@@ -78,8 +78,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx tsc --noEmit -p sdk/tsconfig.json
-      - run: npm test -w @tidelock/sdk
-      - run: npm run build -w @tidelock/sdk
+      - run: npm test -w tidelock-sdk
+      - run: npm run build -w tidelock-sdk
 
   app:
     name: Dashboard (typecheck, build)

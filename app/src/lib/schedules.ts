@@ -1,5 +1,5 @@
 import { getBase58Decoder, type Address } from '@solana/kit';
-import { vesting, TIDELOCK_VESTING_PROGRAM_ADDRESS, type ScheduleTerms } from '@tidelock/sdk';
+import { vesting, TIDELOCK_VESTING_PROGRAM_ADDRESS, type ScheduleTerms } from 'tidelock-sdk';
 import { rpc } from './solana';
 
 export type ScheduleAccount = { address: Address; data: vesting.Schedule };

@@ -1,4 +1,4 @@
-import { formatAmount } from '@tidelock/sdk';
+import { formatAmount } from 'tidelock-sdk';
 
 export const short = (a: string, n = 4) => `${a.slice(0, n)}…${a.slice(-n)}`;
 export const fmt = (amount: bigint, decimals: number) => formatAmount(amount, decimals);

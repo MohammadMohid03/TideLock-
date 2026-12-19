@@ -2,7 +2,7 @@
  * End-to-end test of the SDK against a real validator running the three
  * programs (`scripts/localnet.sh`). Skipped unless TIDELOCK_E2E_RPC is set:
  *
- *   TIDELOCK_E2E_RPC=http://127.0.0.1:8899 npm test -w @tidelock/sdk
+ *   TIDELOCK_E2E_RPC=http://127.0.0.1:8899 npm test -w tidelock-sdk
  *
  * On devnet, where faucet airdrops are rate limited, set TIDELOCK_E2E_FUNDER
  * to a keypair file; the test wallets are then funded by transfer from it.

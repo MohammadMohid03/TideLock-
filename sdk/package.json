@@ -1,5 +1,5 @@
 {
-  "name": "@tidelock/sdk",
+  "name": "tidelock-sdk",
   "version": "0.1.0",
   "description": "TypeScript SDK for the Tidelock Solana token launch suite: vesting, staking, OTC, Merkle airdrops and a Realms voter plugin (devnet).",
   "license": "MIT",
@@ -18,7 +18,7 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist", "README.md"],
+  "files": ["dist", "README.md", "LICENSE"],
   "sideEffects": false,
   "scripts": {
     "generate": "node scripts/generate.mjs",

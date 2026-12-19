@@ -41,7 +41,7 @@ rejected double claim). It passed on devnet on 2026-12-19:
 ```bash
 TIDELOCK_E2E_RPC=https://api.devnet.solana.com \
 TIDELOCK_E2E_FUNDER=~/.config/solana/tidelock-devnet.json \
-  npm test -w @tidelock/sdk
+  npm test -w tidelock-sdk
 ```
 
 The funder pays about 0.4 SOL per run to fund throwaway test wallets.
