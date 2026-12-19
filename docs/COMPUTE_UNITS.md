@@ -38,3 +38,16 @@ per token transfer.
 Every instruction fits comfortably in the default 200,000 CU budget, so
 clients do not need a compute-budget instruction. A batch of 6 schedules is
 limited by transaction size (1,232 bytes), not compute.
+
+## tidelock_airdrop
+
+| Instruction | Compute units |
+|---|---:|
+| `claim` (instant, 14-hash proof) | 17,320–17,376 |
+| `claim` (vesting, CPI into `create_funded_schedule`) | 50,314 |
+
+## tidelock_voter
+
+| Instruction | Compute units |
+|---|---:|
+| `update_voter_weight_record` (2 schedules + 1 stake) | 10,813 |

@@ -4627,6 +4627,7 @@ dependencies = [
  "anchor-spl",
  "litesvm",
  "proptest",
+ "solana-account",
  "solana-instruction 3.5.1",
  "solana-keypair",
  "solana-message",
@@ -4651,6 +4652,8 @@ name = "tidelock-voter"
 version = "0.1.0"
 dependencies = [
  "anchor-lang",
+ "anchor-spl",
+ "tidelock-vesting",
 ]
 
 [[package]]
