@@ -31,3 +31,15 @@ describe('program ids and PDAs', () => {
     expect(ours[0]).toBe(gen[0]);
   });
 });
+
+import { describeProgramError, explainTransactionError } from '../src/errors.js';
+
+describe('errors', () => {
+  it('maps codes and logs to names', () => {
+    expect(describeProgramError('9LQosGsL13Knq2rUTswkuyegrdkDe4HHrmDQmWTUuTnL', 6007)?.name).toBe('NothingToClaim');
+    const e = new Error('Simulation failed', {
+      cause: { logs: ['Program CCtuhdeCfpRFnj3JSXTpniSzs7cYtzajoKYC8imoerSw failed: custom program error: 0x1770'] },
+    });
+    expect(explainTransactionError(e)).toMatch(/^\w+: /);
+  });
+});

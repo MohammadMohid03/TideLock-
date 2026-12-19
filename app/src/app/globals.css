@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #06121f;
+  --color-deep: #0a1b2e;
+  --color-panel: #0f2540;
+  --color-line: #1d3a5c;
+  --color-foam: #e6f4ff;
+  --color-mist: #8fb0cc;
+  --color-tide: #2dd4bf;
+  --color-tide-strong: #14b8a6;
+  --color-coral: #fb7185;
+  --color-sand: #fbbf24;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-foam);
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 500px at 80% -10%, rgba(45, 212, 191, 0.12), transparent 60%),
+    radial-gradient(900px 400px at -10% 10%, rgba(56, 189, 248, 0.08), transparent 60%);
+  min-height: 100vh;
+}
+
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background: color-mix(in oklab, var(--color-panel) 85%, transparent);
+  padding: 1.25rem;
+  backdrop-filter: blur(6px);
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.65rem;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: var(--color-tide);
+  color: var(--color-ink);
+  transition: background 0.15s, opacity 0.15s;
+  &:hover {
+    background: var(--color-tide-strong);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-line);
+  color: var(--color-foam);
+  &:hover {
+    border-color: var(--color-tide);
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-deep);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-foam);
+  outline: none;
+  &:focus {
+    border-color: var(--color-tide);
+  }
+}
+
+@utility label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-mist);
+  margin-bottom: 0.3rem;
+}

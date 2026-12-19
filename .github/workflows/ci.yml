@@ -48,6 +48,19 @@ jobs:
         run: cargo test -p tidelock-tests --test fuzz_invariants -- --nocapture
         env:
           TIDELOCK_FUZZ_CASES: "300"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: SDK end-to-end on a local validator
+        run: |
+          npm ci
+          scripts/localnet.sh > validator.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -X POST -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"getHealth"}' http://127.0.0.1:8899 && break
+            sleep 1
+          done
+          TIDELOCK_E2E_RPC=http://127.0.0.1:8899 npx vitest run --root sdk test/e2e.localnet.test.ts
       - uses: actions/upload-artifact@v4
         with:
           name: programs
@@ -67,3 +80,16 @@ jobs:
       - run: npx tsc --noEmit -p sdk/tsconfig.json
       - run: npm test -w @tidelock/sdk
       - run: npm run build -w @tidelock/sdk
+
+  app:
+    name: Dashboard (typecheck, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build -w tidelock-app
+      - run: npx tsc --noEmit -p app/tsconfig.json

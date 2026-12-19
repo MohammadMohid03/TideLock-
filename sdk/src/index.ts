@@ -14,3 +14,4 @@ export * from './pdas.js';
 export * from './vesting.js';
 export * from './merkle.js';
 export * from './csv.js';
+export * from './errors.js';

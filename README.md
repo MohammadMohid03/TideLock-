@@ -7,8 +7,8 @@ vesting positions, with a TypeScript SDK and a live dashboard.
 > **Devnet only.** Tidelock has never been deployed to mainnet and holds no
 > real funds.
 
-**Status:** Phases 1–4 complete on localnet (vesting, staking, airdrops, OTC,
-Realms voter plugin); SDK and dashboard follow. See [PLAN.md](PLAN.md) and
+**Status:** Phases 1–5 complete: programs (vesting, staking, airdrops, OTC,
+Realms voter plugin), TypeScript SDK and dashboard. Hardening and docs follow. See [PLAN.md](PLAN.md) and
 [docs/DEPLOYMENTS.md](docs/DEPLOYMENTS.md).
 
 ## Programs

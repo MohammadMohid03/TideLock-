@@ -20,3 +20,12 @@ which refuses any other cluster.
 ```bash
 solana program show -u devnet 9LQosGsL13Knq2rUTswkuyegrdkDe4HHrmDQmWTUuTnL
 ```
+
+## Demo token (devnet)
+
+| Item | Address |
+|---|---|
+| TIDE demo mint (SPL Token, 6 decimals) | [`57pd8pA3ZdaJ8fHsTyKr5Ss7YX2aemGoCRB7i3a5Wzqu`](https://explorer.solana.com/address/57pd8pA3ZdaJ8fHsTyKr5Ss7YX2aemGoCRB7i3a5Wzqu?cluster=devnet) |
+| Faucet mint authority | `HiNAx1izgtgMiFTsVL5WpgdUfrDLVmBUUoopetWLTfzw` (key in `demo/`, gitignored; used by `/api/faucet`) |
+
+Created 2026-12-19 (tx `8hkdXaSt7JbQnEoKrpggPGNumHssp198ehCAFviGqTVUGSs3kPFaV8rppbz3wFKghoPodC1kzbJDbZPnw9AN8dK`).
