@@ -4613,6 +4613,10 @@ name = "tidelock-airdrop"
 version = "0.1.0"
 dependencies = [
  "anchor-lang",
+ "anchor-spl",
+ "bytemuck",
+ "solana-sha256-hasher",
+ "tidelock-vesting",
 ]
 
 [[package]]
