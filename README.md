@@ -7,13 +7,15 @@ vesting positions, with a TypeScript SDK and a live dashboard.
 > **Devnet only.** Tidelock has never been deployed to mainnet and holds no
 > real funds.
 
-**Status:** Phase 0 (workspace, CI, first devnet deploy). See [PLAN.md](PLAN.md).
+**Status:** Phase 0 complete: workspace, CI and first devnet deploy. Next is
+Phase 1 (vesting core). See [PLAN.md](PLAN.md) and
+[docs/DEPLOYMENTS.md](docs/DEPLOYMENTS.md).
 
 ## Programs
 
-| Program | Purpose | Devnet program ID |
+| Program | Purpose | Program ID |
 |---|---|---|
-| `tidelock_vesting` | Projects, vault, vesting schedules, staking, clawback, OTC | `9LQosGsL13Knq2rUTswkuyegrdkDe4HHrmDQmWTUuTnL` |
+| `tidelock_vesting` | Projects, vault, vesting schedules, staking, clawback, OTC | [`9LQosGsL13Knq2rUTswkuyegrdkDe4HHrmDQmWTUuTnL`](https://explorer.solana.com/address/9LQosGsL13Knq2rUTswkuyegrdkDe4HHrmDQmWTUuTnL?cluster=devnet) (deployed) |
 | `tidelock_airdrop` | Merkle distributor; claims pay out or vest via CPI | `CCtuhdeCfpRFnj3JSXTpniSzs7cYtzajoKYC8imoerSw` |
 | `tidelock_voter` | SPL Governance (Realms) voter-weight plugin | `77CvB7QtUU2GMzs3jZAd2WXiAxyAU4t3KygMoi6ZzNi` |
 
@@ -25,6 +27,7 @@ tests/      LiteSVM integration tests
 sdk/        TypeScript SDK (Codama)          — Phase 5
 app/        Next.js dashboard (Vercel)       — Phase 5
 scripts/    build, test, lint, deploy, clean (run inside WSL/Linux)
+docs/       deployments; security report later
 ```
 
 ## Toolchain
